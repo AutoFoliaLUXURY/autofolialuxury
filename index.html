@@ -706,6 +706,163 @@
     .zoom-tip{display:none;}
   }
 </style>
+<!-- ===== PREVIEW "Studio i bardhë": dizajn i ri i bardhë (vetëm për shikim) ===== -->
+<style>
+  /* ---------- 1. Studio fotografie: e bardhë, grafit, ar ---------- */
+  :root{
+    --paper:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F3F4F6;
+    --studio:#EEF0F3;
+    --border:#E4E6EA;
+    --text:#111316;
+    --text-muted:#5D636C;
+    --ink:#111316;
+    --ink-2:#111316;
+    --gold:#C99A3C;
+    --gold-2:#DDB35C;
+    --gold-deep:#9A7124;
+    --race:'Fira Sans Extra Condensed','Arial Narrow',sans-serif;
+    --shadow:none;
+    --shadow-lift:0 24px 40px -24px rgba(17,19,22,.35);
+  }
+  body{background:#fff;}
+
+  /* koka: e bardhë, e pastër, vijë e zezë e trashë poshtë */
+  header{box-shadow:none;border-bottom:3px solid #111316;}
+  .topbar{background:#111316;}
+  .headbar-bg{background:#fff;}
+  .head-search form{background:var(--surface-2);border-color:transparent;}
+  .navbar2{background:#fff;color:#111316;border-top:1px solid var(--border);}
+  .navbar2 .navlinks a{color:#111316;font-weight:800;}
+  .navbar2 .navlinks a:hover{background:var(--surface-2);color:#111316;}
+  .navbar2 .navlinks a[aria-current="true"]{color:var(--gold-deep);}
+  .allcats{background:#111316!important;color:#fff!important;}
+
+  /* ---------- 2. HERO: produkti në dysheme studioje + shiriti i garave ---------- */
+  .wstage{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(#fff 0%, #fff 60%, var(--studio) 60.2%, #fff 100%);
+    padding:34px 0 26px;}
+  .wstage-stripe{position:absolute;z-index:-1;left:-100vw;right:-100vw;top:66%;height:84px;pointer-events:none;
+    background:linear-gradient(#C99A3C 0 46%, transparent 46% 58%, #111316 58% 100%);
+    transform:rotate(-7deg) skewX(-20deg);}
+  body{overflow-x:clip;}
+  .wstage-inner{position:relative;}
+  .wstage .kicker{display:inline-block;font-weight:800;font-size:13px;color:#fff;background:#111316;padding:7px 12px;border-radius:4px;
+    transform:skewX(-10deg);}
+  .wstage .kicker > span{display:inline-block;transform:skewX(10deg);}
+  .wstage h2{font-family:var(--race);font-style:italic;font-weight:800;text-transform:uppercase;color:#111316;
+    font-size:clamp(52px,13.5vw,132px);line-height:.84;letter-spacing:-.01em;margin:14px 0 0;}
+  .wstage h2 .ln{display:block;overflow:hidden;padding:0 .06em .02em 0;}
+  .wstage h2 .ln > span{display:inline-block;}
+  .wstage h2 .ln.gold > span{color:var(--gold);}
+  .wstage-car{display:block;position:relative;margin:6px auto 0;width:min(100%,560px);aspect-ratio:16/10;}
+  .wstage-car img{position:absolute;left:0;right:0;bottom:16%;width:100%;height:84%;object-fit:contain;mix-blend-mode:multiply;}
+  .wstage-car .refl{bottom:auto;top:84%;height:40%;transform:scaleY(-1);opacity:.18;
+    -webkit-mask-image:linear-gradient(to top,#000,transparent 70%);mask-image:linear-gradient(to top,#000,transparent 70%);}
+  .wstage-car::after{content:"";position:absolute;left:12%;right:12%;bottom:13%;height:18px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(17,19,22,.38), transparent);z-index:-1;}
+  .wstage-tag{position:absolute;right:0;top:6%;background:#111316;color:#fff;padding:10px 16px 10px 22px;
+    clip-path:polygon(14px 0,100% 0,100% 100%,0 100%);text-align:right;}
+  .wstage-tag small{display:block;font-size:11px;font-weight:700;color:#B9BEC6;max-width:22ch;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .wstage-tag b{font-family:var(--race);font-style:italic;font-size:30px;font-weight:800;color:var(--gold-2);line-height:1;}
+  .wstage p{color:var(--text-muted);font-size:16px;line-height:1.55;max-width:44ch;margin:8px 0 22px;}
+  .wstage-cta{display:flex;flex-wrap:wrap;gap:10px;}
+  .wbtn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;padding:15px 24px;border-radius:6px;transform:skewX(-10deg);}
+  .wbtn > *{transform:skewX(10deg);}
+  .wbtn.dark{background:#111316;color:#fff;}
+  .wbtn.dark:hover{background:var(--gold);color:#111316;}
+  .wbtn.line{border:2px solid #111316;color:#111316;}
+  .wbtn .ico{width:18px;height:18px;}
+  @media(min-width:900px){
+    .wstage{padding:56px 0 40px;}
+    .wstage-inner{display:grid;grid-template-columns:1.05fr 1fr;align-items:end;gap:24px;}
+    .wstage-car{margin:0;}
+    .wstage h2{font-size:clamp(64px,7.4vw,124px);}
+  }
+
+  /* ---------- 3. Slideri dhe përparësitë ---------- */
+  .hero-area{padding-top:8px;}
+  .slider{border-radius:6px;}
+  .perk{background:var(--surface-2);border-radius:6px;}
+  .perk-ico{background:#111316!important;color:var(--gold-2)!important;border-radius:4px!important;}
+
+  /* ---------- 4. Shiriti i garave me markat ---------- */
+  .wmarquee{overflow:hidden;background:#111316;padding:14px 0;margin-top:44px;transform:rotate(-2deg) scale(1.04);}
+  .wmarquee-track{display:flex;width:max-content;will-change:transform;}
+  .wmarquee span{font-family:var(--race);font-style:italic;font-weight:800;text-transform:uppercase;white-space:nowrap;
+    font-size:clamp(36px,9vw,80px);line-height:1;padding:0 .35em;color:#fff;}
+  .wmarquee span::after{content:"";display:inline-block;width:.5em;height:.16em;margin-left:.7em;vertical-align:middle;background:var(--gold);transform:skewX(-20deg);}
+
+  /* ---------- 5. Titujt: kursive, si numra garash ---------- */
+  .sec-head h2,.section-head h2{font-family:var(--race);font-style:italic;font-weight:800;font-size:clamp(40px,10vw,64px);line-height:.9;letter-spacing:-.005em;}
+  .sec-head h2::after,.section-head h2::after{content:"";display:block;width:56px;height:6px;margin-top:10px;background:var(--gold);transform:skewX(-20deg);}
+  .groups{padding-top:64px;}
+  .group-tile{background:var(--surface-2);border:2px solid transparent;border-radius:6px;box-shadow:none;}
+  .group-tile .gt-ico{border-radius:4px;}
+  .group-tile b{font-family:var(--race);font-style:italic;font-size:21px;}
+  .group-tile:hover{border-color:#111316;box-shadow:none;}
+  .brands{background:var(--surface-2);background-image:none;border-radius:6px;}
+  .brand{background:#fff!important;}
+
+  /* ---------- 6. Produktet: kartë e bardhë, etiketë çmimi e prerë ---------- */
+  .card{border:1px solid var(--border);border-radius:6px;box-shadow:none;}
+  .card:hover{border-color:#111316;box-shadow:var(--shadow-lift);}
+  .card-img{background:#fff;}
+  .card-cat{color:var(--gold-deep);text-transform:uppercase;}
+  .card-row{border-top:0;padding-top:6px;}
+  .card-price{font-family:var(--race);font-style:italic;font-size:22px;background:#111316;color:#fff;padding:7px 12px 6px 14px;
+    clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);}
+  .card-price small{color:var(--gold-2);}
+  .add-btn{background:var(--gold);color:#111316;border-radius:4px;}
+  .add-btn:hover{background:#111316;color:#fff;}
+  @media(max-width:760px){
+    .card-row{flex-direction:column;align-items:stretch;gap:8px;}
+    .card-price{align-self:flex-start;}
+    .add-btn{justify-content:center;}
+  }
+  .new-badge{background:#111316;color:var(--gold-2);border-radius:3px;transform:skewX(-10deg);box-shadow:none;}
+  .chip.active{background:#111316;color:#fff;}
+  .more-btn{border-radius:6px;border-width:2px;}
+
+  .fly-img{position:fixed;z-index:9999;pointer-events:none;border-radius:6px;object-fit:contain;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+  body.search-mode .wstage,body.search-mode .wmarquee{display:none;}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  .rhero{position:relative;overflow:hidden;background:#fff;padding:26px 0 34px;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none;}
+  .rtitle{font-family:'Unbounded',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.9;
+    text-align:center;margin:0 auto;font-size:clamp(28px,5.6vw,72px);color:#111316;}
+  .rtitle .g{display:block;color:#C99A3C;}
+  .rtw{position:relative;z-index:3;pointer-events:none;}
+  .rscene{position:relative;z-index:1;contain:layout;height:clamp(290px,48svh,480px);margin-top:4px;cursor:grab;user-select:none;-webkit-user-select:none;}
+  .rscene.drag{cursor:grabbing;}
+  @keyframes rspin{to{rotate:360deg}}
+  .ritem{position:absolute;left:50%;top:50%;width:clamp(130px,26vw,260px);aspect-ratio:1;margin:calc(clamp(130px,26vw,260px)/-2) 0 0 calc(clamp(130px,26vw,260px)/-2);
+    display:grid;place-items:center;mix-blend-mode:multiply;will-change:transform,opacity;cursor:pointer;contain:layout style;}
+  .ritem.back{pointer-events:none;}
+  .ritem.back img{-webkit-box-reflect:none;}
+  .ritem::after{content:"";position:absolute;left:12%;right:12%;bottom:2%;height:9%;border-radius:50%;z-index:-1;
+    background:radial-gradient(closest-side,rgba(0,0,0,.32),rgba(0,0,0,0));transition:opacity .4s;opacity:.45;}
+  .ritem.front::after{opacity:1;}
+  .ritem img{max-width:100%;max-height:92%;align-self:end;object-fit:contain;pointer-events:none;-webkit-box-reflect:below 2px linear-gradient(transparent 62%,rgba(0,0,0,.22));}
+  .rinfo{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:-6px;text-align:center;}
+  .rname{font-weight:800;font-size:clamp(14px,2vw,18px);max-width:min(90vw,560px);min-height:1.3em;color:#111316;}
+  .rprice{display:inline-flex;align-items:baseline;gap:6px;background:#111316;color:#fff;border-radius:999px;padding:10px 22px;
+    font-family:'Unbounded',sans-serif;font-weight:900;font-size:clamp(22px,4vw,34px);letter-spacing:-.03em;}
+  .rprice small{font-size:.42em;color:#C99A3C;letter-spacing:.02em;}
+  .rbtns{display:flex;gap:10px;align-items:center;}
+  .rarrow{all:unset;cursor:pointer;width:48px;height:48px;border-radius:50%;border:2px solid #111316;display:grid;place-items:center;font-size:20px;font-weight:900;}
+  .rarrow:hover{background:#111316;color:#fff;}
+  .rgo{all:unset;cursor:pointer;background:#C99A3C;color:#111316;font-weight:900;border-radius:999px;padding:14px 26px;font-size:15px;}
+  .rgo:hover{background:#111316;color:#C99A3C;}
+  .rarrow:focus-visible,.rgo:focus-visible,.ritem:focus-visible{outline:3px solid #C99A3C;outline-offset:3px;}
+  .rhint{font-size:13px;font-weight:700;opacity:.5;}
+  .wstage{display:none !important;}
+  @media (max-width:600px){.rtitle{font-size:7.4vw;padding:0 14px;}.ritem{width:58vw;margin:-29vw 0 0 -29vw;}.rscene{height:clamp(320px,46svh,440px);}}
+  body.search-mode .rhero{display:none;}
+</style>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -776,6 +933,21 @@
     </div>
   </div>
 </header>
+
+<section class="rhero" aria-label="Auto Luxury">
+  <div class="rtw"><h2 class="rtitle">Авто опрема<span class="g">што се вртат околу тебе</span></h2></div>
+  <div class="rscene" id="rscene"></div>
+  <div class="rinfo">
+    <div class="rname" id="rname" aria-live="polite"></div>
+    <div class="rprice"><span id="rprice">0</span><small>MKD</small></div>
+    <div class="rbtns">
+      <button type="button" class="rarrow" id="rprev" aria-label="Претходен производ">‹</button>
+      <button type="button" class="rgo" id="rgo">Види го производот</button>
+      <button type="button" class="rarrow" id="rnext" aria-label="Следен производ">›</button>
+    </div>
+    <span class="rhint">Повлечи за да го завртиш</span>
+  </div>
+</section>
 
 <div class="hero-area">
   <div class="wrap">
@@ -2007,5 +2179,196 @@ document.querySelectorAll('.lang-sw button').forEach(b=> b.addEventListener('cli
   if(l === 'sq') setLang('sq', false);
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  Object.assign(SQ, {
+    'Авто опрема':'Aksesorë për vetura', 'што се вртат околу тебе':'që rrotullohen rreth teje',
+    'Види го производот':'Shiko produktin', 'Повлечи за да го завртиш':'Tërhiq për ta rrotulluar',
+    'Претходен производ':'Produkti i mëparshëm', 'Следен производ':'Produkti tjetër'
+  });
+  if (LANG === 'sq') trTree(document.querySelector('.rhero'));
+
+  const names = ['K2','AREON','MOTIP','TURTLE WAX','BRIO','DTR','THOR','PHOTON','89 AROMATIC','IMAO'];
+  const mq = document.createElement('div');
+  mq.className = 'wmarquee'; mq.setAttribute('aria-hidden', 'true');
+  const row = names.map(n => `<span>${n}</span>`).join('');
+  mq.innerHTML = `<div class="wmarquee-track">${row}${row}</div>`;
+  document.getElementById('categories').before(mq);
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap;
+  const fmt = n => Math.round(n).toLocaleString('mk-MK');
+  const scene = document.getElementById('rscene'), nameEl = document.getElementById('rname'), priceEl = document.getElementById('rprice');
+  let list = [], items = [], angle = 0, vel = 0, front = -1, dragging = false, target = null;
+  const TAU = Math.PI * 2;
+
+  function pick() {
+    const cats = new Set();
+    const first = PRODUCTS.find(x => x.image_url && /БОДИ КИТ/i.test(x.name));
+    if (first) { list.push(first); cats.add(first.category); }
+    for (const p of PRODUCTS) { if (list.length >= 8) break;
+      if (p.image_url && Number(p.price) >= 800 && !cats.has(p.category)) { cats.add(p.category); list.push(p); } }
+    for (const p of PRODUCTS) { if (list.length >= 8) break;
+      if (p.image_url && Number(p.price) >= 1500 && !list.includes(p)) list.push(p); }
+  }
+  function build() {
+    items = list.map((p, i) => {
+      const d = document.createElement('div');
+      d.className = 'ritem'; d.tabIndex = -1;
+      d.innerHTML = `<img src="${escH(thumb(p.image_url, 500))}" alt="${escH(p.name)}" draggable="false" decoding="async">`;
+      d.addEventListener('click', () => { if (moved) return; i === front ? openProduct(p.id) : goTo(i); });
+      scene.appendChild(d); return d;
+    });
+  }
+  const step = () => TAU / items.length;
+  let lastA = null, lastW = 0;
+  function render(force) {
+    const cw = scene.clientWidth;
+    if (!force && angle === lastA && cw === lastW) return;
+    lastA = angle; lastW = cw;
+    const w = cw, narrow = w < 600, R = narrow ? w * .66 : Math.min(w * .44, 600), H = scene.clientHeight;
+    let best = -2, bi = 0;
+    items.forEach((el, i) => {
+      const a = i * step() + angle, z = Math.cos(a), x = Math.sin(a) * R;
+      const k = (z + 1) / 2, s = .22 + .93 * Math.pow(k, narrow ? 7 : 4);
+      el.style.transform = `perspective(900px) translate3d(${x}px,${(1 - z) * -H * .17}px,0) rotateY(${Math.sin(a) * -28}deg) scale(${s})`;
+      el.style.opacity = Math.min(1, .12 + 1.1 * Math.pow(k, 2));
+      el.classList.toggle('front', z > .985);
+      el.style.zIndex = Math.round(z * 100) + 100;
+      el.classList.toggle('back', z < -.2);
+      if (z > best) { best = z; bi = i; }
+    });
+    if (bi !== front) setFront(bi);
+  }
+  function setFront(i) {
+    front = i; const p = list[i];
+    items.forEach((el, k) => el.tabIndex = k === i ? 0 : -1);
+    nameEl.textContent = p.name;
+    if (still) { priceEl.textContent = fmt(p.price); return; }
+    const o = { v: Number(String(priceEl.textContent).replace(/\D/g, '')) || 0 };
+    gsap.to(o, { v: Number(p.price), duration: .6, ease: 'power3.out', overwrite: true, onUpdate: () => priceEl.textContent = fmt(o.v) });
+    gsap.fromTo('.rprice', { scale: 1.18 }, { scale: 1, duration: .5, ease: 'back.out(3)', overwrite: true });
+  }
+  // kthe këndin te produkti i, nga rruga më e shkurtër
+  function goTo(i) {
+    let want = -i * step(); let d = (want - angle) % TAU;
+    if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU;
+    target = angle + d; vel = 0;
+    if (still) { angle = target; target = null; render(); }
+  }
+  document.getElementById('rnext').onclick = () => goTo((front + 1) % items.length);
+  document.getElementById('rprev').onclick = () => goTo((front - 1 + items.length) % items.length);
+  document.getElementById('rgo').onclick = () => list[front] && openProduct(list[front].id);
+
+  // tërhiqe me gisht / maus
+  let lastX = 0, moved = false, idle = 0;
+  scene.addEventListener('pointerdown', e => { dragging = true; moved = false; lastX = e.clientX; target = null; scene.classList.add('drag'); scene.setPointerCapture(e.pointerId); });
+  scene.addEventListener('pointermove', e => { if (!dragging) return;
+    const dx = e.clientX - lastX; lastX = e.clientX; if (Math.abs(dx) > 2) moved = true;
+    const k = 1 / Math.max(scene.clientWidth * .5, 200);
+    angle += dx * k * 1.6; vel = dx * k * 1.6; render(); });
+  const up = () => { if (!dragging) return; dragging = false; scene.classList.remove('drag'); idle = 0; };
+  scene.addEventListener('pointerup', up); scene.addEventListener('pointercancel', up);
+
+  function tick(t, dt) {
+    dt = Math.min(dt || 16, 50) / 16.67;
+    if (!dragging) {
+      if (target !== null) { angle += (target - angle) * .09 * dt; if (Math.abs(target - angle) < .0008) { angle = target; target = null; idle = 0; } }
+      else if (Math.abs(vel) > .004) { vel *= Math.pow(.92, dt); angle += vel * dt; }
+      else {
+        vel = 0;
+        const want = -front * step(); let d = (want - angle) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU;
+        if (Math.abs(d) > .002) goTo(front);
+        else if ((idle += dt) > 190) goTo((front + 1) % items.length);
+      }
+      render();
+    }
+  }
+
+  const t = setInterval(() => {
+    if (typeof PRODUCTS_READY === 'undefined' || !PRODUCTS_READY) return;
+    clearInterval(t);
+    pick(); if (!list.length) return;
+    build(); render(true);
+    if (still) return;
+    gsap.from(scene, { scale: .5, opacity: 0, duration: 1.1, ease: 'back.out(1.4)' });
+    angle = -TAU * .6; target = 0;                      // hyrje: rrota bën gjysmë rrotullimi deri te i pari
+    let on = false;
+    const run = v => { if (v === on) return; on = v; v ? gsap.ticker.add(tick) : gsap.ticker.remove(tick); };
+    run(true);
+    new IntersectionObserver(es => run(es[0].isIntersecting)).observe(scene);
+    addEventListener('resize', () => render(true));
+  }, 150);
+
+  if (!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.timeline({ defaults: { ease: 'expo.out' } })
+      .from('.rtitle', { yPercent: 40, opacity: 0, letterSpacing: '.2em', duration: 1.2 })
+      .from('.rinfo > *', { y: 20, opacity: 0, duration: .7, stagger: .08 }, .5);
+    // scroll e shpejton rrotën
+    ScrollTrigger.create({ trigger: '.rhero', start: 'top top', end: 'bottom top',
+      onUpdate: self => { if (!dragging && target === null && self.progress < .8) vel += self.getVelocity() / -60000; } });
+    gsap.to('.rtw', { yPercent: -30, opacity: .2, ease: 'none',
+      scrollTrigger: { trigger: '.rhero', start: 'top top', end: 'bottom top', scrub: true } });
+
+    const loop = gsap.to('.wmarquee-track', { xPercent: -50, duration: 18, ease: 'none', repeat: -1 });
+    // shpejtësia e shiritit: një vlerë e vetme që bie butë te 1, pa krijuar animacione të reja për çdo scroll
+    let boost = 1, cur = 1;
+    ScrollTrigger.create({ trigger: '.wmarquee', start: 'top bottom', end: 'bottom top',
+      onUpdate: self => { boost = Math.max(boost, 1 + Math.min(Math.abs(self.getVelocity()) / 300, 5)); } });
+    const mqTick = () => { cur += (boost - cur) * .15; boost += (1 - boost) * .04;
+      if (Math.abs(cur - loop.timeScale()) > .01) loop.timeScale(cur); };
+    gsap.ticker.add(mqTick);
+
+    /* PRODUKTET dalin në grupe */
+    const seen = new WeakSet();
+    function revealCards() {
+      const fresh = gsap.utils.toArray('#grid .card:not(.sk-card)').filter(c => !seen.has(c));
+      if (!fresh.length) return;
+      fresh.forEach(c => seen.add(c));
+      gsap.set(fresh, { opacity: 0, y: 26 });
+      ScrollTrigger.batch(fresh, { start: 'top 96%', once: true, interval: .08, batchMax: 6,
+        onEnter: b => gsap.to(b, { opacity: 1, y: 0, duration: .5, stagger: .06, ease: 'power2.out', overwrite: true }) });
+      refreshSoon();
+    }
+    // një refresh i vetëm pasi të mbarojë shtimi i kartave (jo për çdo ndryshim)
+    let rT; const refreshSoon = () => { clearTimeout(rT); rT = setTimeout(() => ScrollTrigger.refresh(), 250); };
+    const mo = new MutationObserver(revealCards);
+    mo.observe(document.getElementById('grid'), { childList: true });
+    revealCards();
+
+    /* "ДОДАДИ": fotoja fluturon te kosha */
+    const origAdd = window.addToCart;
+    window.addToCart = function (id) {
+      const ev = window.event;
+      const card = ev && ev.target && ev.target.closest && ev.target.closest('.card');
+      const img = card && card.querySelector('.card-img img');
+      const cart = document.querySelector('.cart-btn');
+      if (!img || !cart) return origAdd(id);
+      const a = img.getBoundingClientRect(), b = cart.getBoundingClientRect();
+      const fly = img.cloneNode(); fly.removeAttribute('loading'); fly.className = 'fly-img'; fly.alt = '';
+      Object.assign(fly.style, { left: a.left + 'px', top: a.top + 'px', width: a.width + 'px', height: a.height + 'px' });
+      document.body.appendChild(fly);
+      const dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+      gsap.timeline({ onComplete: () => {
+          fly.remove();
+          const od = window.openDrawer; window.openDrawer = () => {};
+          try { origAdd(id); } finally { window.openDrawer = od; }
+          gsap.fromTo('#cartCount', { scale: 1.9 }, { scale: 1, duration: .6, ease: 'elastic.out(1,.45)' });
+          gsap.fromTo(cart, { rotation: -12 }, { rotation: 0, duration: .5, ease: 'elastic.out(1,.4)' });
+          gsap.delayedCall(.45, () => window.openDrawer());
+        } })
+        .to(fly, { x: dx, duration: .65, ease: 'power1.inOut' }, 0)
+        .to(fly, { y: dy, duration: .65, ease: 'back.in(1.4)' }, 0)
+        .to(fly, { scale: .12, opacity: .7, duration: .65, ease: 'power2.in' }, 0);
+    };
+    return () => { mo.disconnect(); window.addToCart = origAdd; gsap.ticker.remove(mqTick); };
+  });
+})();
+</script>
+
 </body>
 </html>
