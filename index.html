@@ -2244,7 +2244,7 @@ document.querySelectorAll('.lang-sw button').forEach(b=> b.addEventListener('cli
       const d = document.createElement('div');
       d.className = 'ritem'; d.tabIndex = -1;
       d.innerHTML = `<img src="${escH(ringImg(p.image_url))}" data-full="${escH(p.image_url)}" onerror="imgFallback(this)" onload="this.parentNode.classList.add('ok')" alt="${escH(p.name)}" draggable="false" decoding="async"${i < 3 || i === list.length - 1 ? ' fetchpriority="high"' : ''}>`;
-      d.addEventListener('click', () => { if (moved) return; i === front ? openRing(p) : goTo(i); });
+      d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRing(p); } });
       scene.appendChild(d); return d;
     });
   }
@@ -2289,14 +2289,23 @@ document.querySelectorAll('.lang-sw button').forEach(b=> b.addEventListener('cli
   document.getElementById('rgo').onclick = () => list[front] && openRing(list[front]);
 
   // tërhiqe me gisht / maus
-  let lastX = 0, moved = false, idle = 0;
-  scene.addEventListener('pointerdown', e => { dragging = true; moved = false; lastX = e.clientX; target = null; scene.classList.add('drag'); scene.setPointerCapture(e.pointerId); });
+  /* Prekja e fotos: setPointerCapture e dërgon "click"-un te rrota e jo te fotoja, prandaj prekja njihet këtu:
+     gishti/mausi nuk lëviz më shumë se 8px → hapet produkti i fotos që u prek. */
+  let lastX = 0, startX = 0, moved = false, idle = 0, downEl = null;
+  scene.addEventListener('pointerdown', e => { dragging = true; moved = false; lastX = startX = e.clientX; downEl = e.target.closest('.ritem'); target = null; scene.classList.add('drag'); scene.setPointerCapture(e.pointerId); });
   scene.addEventListener('pointermove', e => { if (!dragging) return;
-    const dx = e.clientX - lastX; lastX = e.clientX; if (Math.abs(dx) > 2) moved = true;
+    const dx = e.clientX - lastX; lastX = e.clientX; if (Math.abs(e.clientX - startX) > 8) moved = true;
     const k = 1 / Math.max(scene.clientWidth * .5, 200);
     angle += dx * k * 1.6; vel = dx * k * 1.6; render(); });
   const up = () => { if (!dragging) return; dragging = false; scene.classList.remove('drag'); idle = 0; };
-  scene.addEventListener('pointerup', up); scene.addEventListener('pointercancel', up);
+  // hapet te "click" (jo te pointerup): përndryshe click-u që vjen pas prekjes e mbyll menjëherë dritaren e produktit (closedby="any")
+  let tapEl = null;
+  scene.addEventListener('pointerup', () => { tapEl = dragging && !moved ? downEl : null; up(); });
+  scene.addEventListener('click', () => {
+    const i = tapEl ? items.indexOf(tapEl) : -1; tapEl = null;
+    if (i >= 0) { vel = 0; goTo(i); openRing(list[i]); }
+  });
+  scene.addEventListener('pointercancel', () => { moved = true; up(); });
 
   function tick(t, dt) {
     dt = Math.min(dt || 16, 50) / 16.67;
