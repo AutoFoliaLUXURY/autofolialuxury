@@ -2275,7 +2275,7 @@ document.querySelectorAll('.lang-sw button').forEach(b=> b.addEventListener('cli
     if (still) { priceEl.textContent = fmt(p.price); return; }
     const o = { v: Number(String(priceEl.textContent).replace(/\D/g, '')) || 0 };
     gsap.to(o, { v: Number(p.price), duration: .6, ease: 'power3.out', overwrite: true, onUpdate: () => priceEl.textContent = fmt(o.v) });
-    gsap.fromTo('.rprice', { scale: 1.18 }, { scale: 1, duration: .5, ease: 'back.out(3)', overwrite: true });
+    gsap.fromTo('.rprice', { scale: 1.18 }, { scale: 1, duration: .5, ease: 'back.out(3)', overwrite: 'auto' }); // 'auto': ndal vetëm scale-in e vjetër, jo hyrjen (y/opacity) – përndryshe çmimi mbetej i padukshëm
   }
   // kthe këndin te produkti i, nga rruga më e shkurtër
   function goTo(i) {
