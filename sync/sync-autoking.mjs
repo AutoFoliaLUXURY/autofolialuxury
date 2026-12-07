@@ -90,6 +90,17 @@ async function fetchSource() {
       active: p.is_in_stock !== false
     });
   }
+  // Autoking ka edhe kopje të veta (p.sh. ".../kapaci-za-bandash-audi-67mm-2/"): emër, çmim, foto dhe
+  // kategori e njëjtë. Për klientin është i njëjti artikull → mbajmë vetëm një (atë me përshkrimin më të plotë).
+  const best = new Map();
+  for (const r of rows.values()) {
+    const k = [r.name, r.price, r.image_url, r.category].join('|');
+    const cur = best.get(k);
+    if (!cur || r.description.length > cur.description.length ||
+        (r.description.length === cur.description.length && r.source_id < cur.source_id)) best.set(k, r);
+  }
+  const keep = new Set([...best.values()].map(r => r.source_id));
+  for (const sid of [...rows.keys()]) if (!keep.has(sid)) rows.delete(sid);
   return rows;
 }
 
