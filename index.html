@@ -838,13 +838,14 @@
   .rscene{position:relative;z-index:1;contain:layout;height:clamp(290px,48svh,480px);margin-top:4px;cursor:grab;user-select:none;-webkit-user-select:none;}
   .rscene.drag{cursor:grabbing;}
   @keyframes rspin{to{rotate:360deg}}
-  .ritem{position:absolute;left:50%;top:50%;width:clamp(130px,26vw,260px);aspect-ratio:1;margin:calc(clamp(130px,26vw,260px)/-2) 0 0 calc(clamp(130px,26vw,260px)/-2);
+  .ritem{position:absolute;left:50%;top:50%;width:clamp(150px,30vw,300px);aspect-ratio:1;margin:calc(clamp(150px,30vw,300px)/-2) 0 0 calc(clamp(150px,30vw,300px)/-2);
     display:grid;place-items:center;mix-blend-mode:multiply;will-change:transform,opacity;cursor:pointer;contain:layout style;}
   .ritem.back{pointer-events:none;}
   .ritem.back img{-webkit-box-reflect:none;}
   .ritem::after{content:"";position:absolute;left:12%;right:12%;bottom:2%;height:9%;border-radius:50%;z-index:-1;
     background:radial-gradient(closest-side,rgba(0,0,0,.32),rgba(0,0,0,0));transition:opacity .4s;opacity:.45;}
   .ritem.front::after{opacity:1;}
+  .ritem:not(.ok)::after{opacity:0;}
   .ritem img{max-width:100%;max-height:92%;align-self:end;object-fit:contain;pointer-events:none;-webkit-box-reflect:below 2px linear-gradient(transparent 62%,rgba(0,0,0,.22));}
   .rinfo{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:-6px;text-align:center;}
   .rname{font-weight:800;font-size:clamp(14px,2vw,18px);max-width:min(90vw,560px);min-height:1.3em;color:#111316;}
@@ -859,7 +860,7 @@
   .rarrow:focus-visible,.rgo:focus-visible,.ritem:focus-visible{outline:3px solid #C99A3C;outline-offset:3px;}
   .rhint{font-size:13px;font-weight:700;opacity:.5;}
   .wstage{display:none !important;}
-  @media (max-width:600px){.rtitle{font-size:7.4vw;padding:0 14px;}.ritem{width:58vw;margin:-29vw 0 0 -29vw;}.rscene{height:clamp(320px,46svh,440px);}}
+  @media (max-width:600px){.rtitle{font-size:7.4vw;padding:0 14px;}.ritem{width:66vw;margin:-33vw 0 0 -33vw;}.rscene{height:clamp(320px,46svh,440px);}}
   body.search-mode .rhero{display:none;}
 </style>
 
@@ -2203,21 +2204,47 @@ document.querySelectorAll('.lang-sw button').forEach(b=> b.addEventListener('cli
   let list = [], items = [], angle = 0, vel = 0, front = -1, dragging = false, target = null;
   const TAU = Math.PI * 2;
 
-  function pick() {
-    const cats = new Set();
-    const first = PRODUCTS.find(x => x.image_url && /БОДИ КИТ/i.test(x.name));
-    if (first) { list.push(first); cats.add(first.category); }
-    for (const p of PRODUCTS) { if (list.length >= 8) break;
-      if (p.image_url && Number(p.price) >= 800 && !cats.has(p.category)) { cats.add(p.category); list.push(p); } }
-    for (const p of PRODUCTS) { if (list.length >= 8) break;
-      if (p.image_url && Number(p.price) >= 1500 && !list.includes(p)) list.push(p); }
+  function pick(src) {
+    const out = [], cats = new Set();
+    const first = src.find(x => x.image_url && /БОДИ КИТ/i.test(x.name));
+    if (first) { out.push(first); cats.add(first.category); }
+    for (const p of src) { if (out.length >= 8) break;
+      if (p.image_url && Number(p.price) >= 800 && !cats.has(p.category)) { cats.add(p.category); out.push(p); } }
+    for (const p of src) { if (out.length >= 8) break;
+      if (p.image_url && Number(p.price) >= 1500 && !out.includes(p)) out.push(p); }
+    return out;
+  }
+  /* Rrota nuk pret më ~8.000 produktet (3–4 s): merr vetë 8 produktet me një kërkesë të vogël që niset menjëherë,
+     dhe i ruan në telefon (localStorage) → vizita tjetër del pa pritur fare. */
+  const RING_KEY = 'al_ring_v1';
+  async function ringFetch() {
+    const sel = 'select=id,source_id,name,price,category,image_url,created_at&active=eq.true&image_url=not.is.null';
+    const get = q => fetch(`${SB_URL}/rest/v1/products?${sel}&${q}`, { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY } })
+      .then(r => r.ok ? r.json() : []).catch(() => []);
+    const [kit, rest] = await Promise.all([
+      get('name=ilike.*' + encodeURIComponent('БОДИ КИТ') + '*&order=created_at.desc&limit=1'),
+      get('price=gte.800&order=created_at.desc,source_id.desc.nullslast,id&limit=400')
+    ]);
+    const out = pick([...kit, ...rest].map(prepProduct));
+    if (out.length) try { localStorage.setItem(RING_KEY, JSON.stringify(out)); } catch (e) {}
+    return out;
+  }
+  // foto e qartë: kopja 768px e autoking; nëse mungon → origjinali
+  function ringImg(url) {
+    const m = WP_IMG.exec(url || '');
+    return m && !m[2] ? `${m[1]}-768x768${m[3]}` : url;
+  }
+  // produkti i rrotës mund të mos jetë ende në PRODUCTS (ngarkohen në sfond) → shtoje që të hapet menjëherë
+  function openRing(p) {
+    if (!PRODUCTS.some(x => String(x.id) === String(p.id))) PRODUCTS.push(p);
+    openProduct(p.id);
   }
   function build() {
     items = list.map((p, i) => {
       const d = document.createElement('div');
       d.className = 'ritem'; d.tabIndex = -1;
-      d.innerHTML = `<img src="${escH(thumb(p.image_url, 500))}" alt="${escH(p.name)}" draggable="false" decoding="async">`;
-      d.addEventListener('click', () => { if (moved) return; i === front ? openProduct(p.id) : goTo(i); });
+      d.innerHTML = `<img src="${escH(ringImg(p.image_url))}" data-full="${escH(p.image_url)}" onerror="imgFallback(this)" onload="this.parentNode.classList.add('ok')" alt="${escH(p.name)}" draggable="false" decoding="async"${i < 3 || i === list.length - 1 ? ' fetchpriority="high"' : ''}>`;
+      d.addEventListener('click', () => { if (moved) return; i === front ? openRing(p) : goTo(i); });
       scene.appendChild(d); return d;
     });
   }
@@ -2231,7 +2258,7 @@ document.querySelectorAll('.lang-sw button').forEach(b=> b.addEventListener('cli
     let best = -2, bi = 0;
     items.forEach((el, i) => {
       const a = i * step() + angle, z = Math.cos(a), x = Math.sin(a) * R;
-      const k = (z + 1) / 2, s = .22 + .93 * Math.pow(k, narrow ? 7 : 4);
+      const k = (z + 1) / 2, s = (.22 + .93 * Math.pow(k, narrow ? 7 : 4)) / 1.15; // max 1 → foto nuk zmadhohet përtej madhësisë së vet (më e qartë)
       el.style.transform = `perspective(900px) translate3d(${x}px,${(1 - z) * -H * .17}px,0) rotateY(${Math.sin(a) * -28}deg) scale(${s})`;
       el.style.opacity = Math.min(1, .12 + 1.1 * Math.pow(k, 2));
       el.classList.toggle('front', z > .985);
@@ -2259,7 +2286,7 @@ document.querySelectorAll('.lang-sw button').forEach(b=> b.addEventListener('cli
   }
   document.getElementById('rnext').onclick = () => goTo((front + 1) % items.length);
   document.getElementById('rprev').onclick = () => goTo((front - 1 + items.length) % items.length);
-  document.getElementById('rgo').onclick = () => list[front] && openProduct(list[front].id);
+  document.getElementById('rgo').onclick = () => list[front] && openRing(list[front]);
 
   // tërhiqe me gisht / maus
   let lastX = 0, moved = false, idle = 0;
@@ -2286,20 +2313,28 @@ document.querySelectorAll('.lang-sw button').forEach(b=> b.addEventListener('cli
     }
   }
 
-  const t = setInterval(() => {
-    if (typeof PRODUCTS_READY === 'undefined' || !PRODUCTS_READY) return;
-    clearInterval(t);
-    pick(); if (!list.length) return;
+  function start(l) {
+    list = l; if (!list.length || items.length) return;
     build(); render(true);
     if (still) return;
-    gsap.from(scene, { scale: .5, opacity: 0, duration: 1.1, ease: 'back.out(1.4)' });
+    // hyrja nis kur fotoja e parë është gati (max 1.2 s), që të mos dalin hijet pa produkte
+    gsap.set(scene, { opacity: 0 });
+    const im = items[0].querySelector('img');
+    Promise.race([im.decode().catch(() => {}), wait(1200)]).then(() =>
+      gsap.fromTo(scene, { scale: .5, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.1, ease: 'back.out(1.4)' }));
     angle = -TAU * .6; target = 0;                      // hyrje: rrota bën gjysmë rrotullimi deri te i pari
     let on = false;
     const run = v => { if (v === on) return; on = v; v ? gsap.ticker.add(tick) : gsap.ticker.remove(tick); };
     run(true);
     new IntersectionObserver(es => run(es[0].isIntersecting)).observe(scene);
     addEventListener('resize', () => render(true));
-  }, 150);
+  }
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(RING_KEY) || 'null'); } catch (e) {}
+  if (Array.isArray(cached) && cached.length) { start(cached); ringFetch(); } // i ruajturi del menjëherë; lista rifreskohet për herën tjetër
+  else ringFetch().then(l => l.length ? start(l) : (function waitAll() {  // rezervë: si më parë, nga lista e plotë
+    if (typeof PRODUCTS_READY !== 'undefined' && PRODUCTS_READY) start(pick(PRODUCTS)); else setTimeout(waitAll, 200);
+  })());
 
   if (!window.gsap) return;
   gsap.registerPlugin(ScrollTrigger);
