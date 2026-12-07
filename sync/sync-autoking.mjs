@@ -75,6 +75,9 @@ async function fetchSource() {
   }
   const rows = new Map();
   for (const p of all) {
+    // Autoking ka çdo produkt 3 herë: maqedonisht (/produkt/...), shqip (/sq/...) dhe anglisht (/en/...).
+    // API i jep të treja; marrim vetëm atë maqedonisht, përndryshe produkti del 3 herë te dyqani.
+    if (/^https?:\/\/[^/]+\/[a-z]{2}(-[a-z]{2})?\//i.test(p.permalink || '')) continue;
     const orig = Number(p.prices?.price || 0);
     if (!orig) continue;
     rows.set(p.id, {
