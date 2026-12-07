@@ -186,7 +186,10 @@ function productPage(p, related) {
 <main class="wrap">
   ${breadcrumbs(crumbs)}
   <article class="prod">
-    <div class="pimg">${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.dname)}" width="600" height="600" fetchpriority="high">` : '<span class="ph">AUTO LUXURY</span>'}</div>
+    ${p.image_url
+      ? `<button type="button" class="pimg" onclick="document.getElementById('zm').showModal()" aria-label="Зголеми ја сликата"><img src="${esc(p.image_url)}" alt="${esc(p.dname)}" width="600" height="600" fetchpriority="high"><span class="zh" aria-hidden="true">🔍 Зголеми</span></button>
+    <dialog id="zm" class="zm" closedby="any" onclick="this.close()"><img src="${esc(p.image_url)}" alt="${esc(p.dname)}"><button type="button" class="zx" aria-label="Затвори">✕</button></dialog>`
+      : '<div class="pimg"><span class="ph">AUTO LUXURY</span></div>'}
     <div class="pinfo">
       ${p.category ? `<a class="pcat" href="../${esc(p.catPath)}">${esc(p.category)}</a>` : ''}
       <h1>${esc(p.dname)}</h1>
@@ -290,6 +293,11 @@ h1{font-size:clamp(28px,3.4vw,42px);margin:0 0 12px}h2{font-size:24px;margin:30p
 .lead{color:var(--muted);margin:0 0 24px;max-width:75ch}.lead a{color:var(--gold-deep);font-weight:700}
 .prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
 .pimg{display:flex;align-items:center;justify-content:center;background:#fff;aspect-ratio:1/1;padding:28px;border-right:1px solid var(--surface-2)}.pimg img{width:100%;height:100%;object-fit:contain}
+button.pimg{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;width:100%;background:#fff;aspect-ratio:1/1;padding:28px;border-right:1px solid var(--surface-2);cursor:zoom-in}button.pimg:focus-visible{outline:2px solid var(--gold-deep);outline-offset:-2px}
+.zh{position:absolute;right:14px;bottom:14px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:7px 11px;border-radius:8px;pointer-events:none}
+.zm{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff}.zm::backdrop{background:#fff}
+.zm img{width:100%;height:100%;object-fit:contain;cursor:zoom-out}
+.zx{position:fixed;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-size:20px;cursor:pointer}
 .pinfo{padding:36px 34px}.pinfo h2{font-size:20px}
 .ph{color:var(--border);font-family:var(--display);font-style:italic;font-weight:800;font-size:22px}
 .pcat{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--gold-deep);text-decoration:none}.pcat:hover{text-decoration:underline}
@@ -318,7 +326,7 @@ h1{font-size:clamp(28px,3.4vw,42px);margin:0 0 12px}h2{font-size:24px;margin:30p
 @media(max-width:760px){.wrap{padding:0 16px}.tb{display:none}.bar{gap:8px;min-height:0}.lx-auto,.lx-lux{font-size:25px}.logo{gap:10px}.lx-mark{width:42px;height:42px}.lx-words{gap:5px}.lx-city{font-size:8px}
 .srch{order:3;flex:1 1 100%;max-width:none}.srch form{height:46px}
 .prod{display:block;background:none;border-radius:0;box-shadow:none;overflow:visible}
-.pimg{border:0;border-radius:var(--r);padding:14px}.pinfo{padding:18px 2px 8px}.price{font-size:34px}
+.pimg,button.pimg{border:0;border-radius:var(--r);padding:14px}.zh{right:10px;bottom:10px}.pinfo{padding:18px 2px 8px}.price{font-size:34px}
 .pinfo h1{font-size:26px;overflow-wrap:anywhere}.desc{overflow-wrap:anywhere}
 .actions .btn,.actions .btn2{flex:1 1 100%;justify-content:center}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.foot-in{grid-template-columns:1fr}.fab{right:14px;bottom:14px;padding:13px 18px}}
