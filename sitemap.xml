@@ -25,7 +25,6 @@
   <url><loc>https://autoluxury.mk/c/difuzeri.html</loc></url>
   <url><loc>https://autoluxury.mk/c/chetki-krpi-i-sungjeri.html</loc></url>
   <url><loc>https://autoluxury.mk/c/brishachi.html</loc></url>
-  <url><loc>https://autoluxury.mk/c/autoland.html</loc></url>
   <url><loc>https://autoluxury.mk/c/k2.html</loc></url>
   <url><loc>https://autoluxury.mk/c/stikeri.html</loc></url>
   <url><loc>https://autoluxury.mk/c/rachka-za-menuvach.html</loc></url>
@@ -51,6 +50,7 @@
   <url><loc>https://autoluxury.mk/c/avto-dodatoci.html</loc></url>
   <url><loc>https://autoluxury.mk/c/drugo.html</loc></url>
   <url><loc>https://autoluxury.mk/c/kluchevi.html</loc></url>
+  <url><loc>https://autoluxury.mk/c/autoland.html</loc></url>
   <url><loc>https://autoluxury.mk/c/ceradi.html</loc></url>
   <url><loc>https://autoluxury.mk/c/halogen.html</loc></url>
   <url><loc>https://autoluxury.mk/c/ratkapni.html</loc></url>
@@ -175,8 +175,6 @@
   <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-seat-ateca-4x4-16-627308.html</loc></url>
   <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-seat-arona-18-dolno-nivo-627307.html</loc></url>
   <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-seat-arona-18-gorno-nivo-627306.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-renault-megane-4-hatchback-627305.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-renault-megane-3-hatchback-627304.html</loc></url>
   <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-renault-megane-2-sedan-627303.html</loc></url>
   <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-renault-clio-5-hatchback-20-627302.html</loc></url>
   <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-renault-clio-4-hatchback-627301.html</loc></url>
@@ -219,7 +217,6 @@
   <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-bmw-3-f30-sedan-627264.html</loc></url>
   <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-bmw-1-f20-627263.html</loc></url>
   <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-audi-q7-4x4-15-627262.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-audi-q4-e-tron-21-627261.html</loc></url>
   <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-audi-q3-sportback-21-627260.html</loc></url>
   <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-audi-q3-18-24-627259.html</loc></url>
   <url><loc>https://autoluxury.mk/p/xmats-patosnica-za-gepek-audi-a6-sedan-18-627258.html</loc></url>
@@ -287,7 +284,6 @@
   <url><loc>https://autoluxury.mk/p/evolution-agm-akumulator-60-ah-es6000-626661.html</loc></url>
   <url><loc>https://autoluxury.mk/p/grebalka-za-sneg-so-chetka-soft-premium-626630.html</loc></url>
   <url><loc>https://autoluxury.mk/p/wiper-set-valeo-gle-w167-572316-626598.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/technost-za-staklo-glanc-5l-20-c-626592.html</loc></url>
   <url><loc>https://autoluxury.mk/p/k2-polo-protectant-fast-furious-sredstvo-za-zashtita-na-tabla-750-ml-626588.html</loc></url>
   <url><loc>https://autoluxury.mk/p/k2-nuta-fast-furious-sredstvo-za-chistenje-stakla-750-ml-626586.html</loc></url>
   <url><loc>https://autoluxury.mk/p/k2-neorim-fast-furious-sredstvo-za-chistenje-bandazhi-i-gumi-700-ml-626584.html</loc></url>
@@ -1443,7 +1439,7 @@
   <url><loc>https://autoluxury.mk/p/volan-bmw-f-10-m-leather-622898.html</loc></url>
   <url><loc>https://autoluxury.mk/p/volan-bmw-f-10-carbon-622896.html</loc></url>
   <url><loc>https://autoluxury.mk/p/vakum-drzhach-58x68mm-wc-17559-2-622894.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/taxi-dashboard-on-magnetic-wc-16875-9-622892.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/taksi-tabla-na-magnet-wc-16875-9-622892.html</loc></url>
   <url><loc>https://autoluxury.mk/p/taxi-dashboard-on-magnetic-wc-16875-4-622890.html</loc></url>
   <url><loc>https://autoluxury.mk/p/razdelnik-za-zapalka-1-3-usbx4-wc-10130-622888.html</loc></url>
   <url><loc>https://autoluxury.mk/p/razdelnik-za-zapalka-1-2-usbx2-wc-07806-622886.html</loc></url>
@@ -1865,7 +1861,7 @@
   <url><loc>https://autoluxury.mk/p/filter-for-camera-qb-01-621786.html</loc></url>
   <url><loc>https://autoluxury.mk/p/filter-for-petrol-hz-426-33-621784.html</loc></url>
   <url><loc>https://autoluxury.mk/p/filter-for-petrol-hz-426-2a-621782.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/filter-for-petrol-hz-426-21-621780.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/filter-za-benzin-hz-426-21-621780.html</loc></url>
   <url><loc>https://autoluxury.mk/p/filter-za-benzin-hz-400a-3-621778.html</loc></url>
   <url><loc>https://autoluxury.mk/p/filter-za-benzin-hz-400-59-621776.html</loc></url>
   <url><loc>https://autoluxury.mk/p/filter-za-benzin-621774.html</loc></url>
