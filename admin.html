@@ -453,7 +453,8 @@ const DB = {
     await Promise.all([
       // settings (single row id=1) — needed for calendar hours
       one('settings', async()=>{
-        this.data.settings = this.data.settings || {...DEFAULT_SETTINGS};
+        // paracaktimet vendosen para kërkesës: nëse tabela "settings" mungon, kalendari punon me to (si më parë)
+        this.data.settings = Object.assign({}, DEFAULT_SETTINGS, this.data.settings);
         const st = await sbRest('settings?select=*&id=eq.1');
         if(st && st.length){ this.data.settings = Object.assign({}, DEFAULT_SETTINGS, st[0].data); }
         else { this.data.settings = {...DEFAULT_SETTINGS}; try{ await this.saveSettings(); }catch(e){ console.warn('saveSettings failed', e); } }
@@ -482,7 +483,7 @@ const DB = {
       }),
     ]);
     for(const k of ['jobs','services','orders','slides','expenses']) if(!this.data[k]) this.data[k] = [];
-    if(!this.data.settings) this.data.settings = {...DEFAULT_SETTINGS};
+    this.data.settings = Object.assign({}, DEFAULT_SETTINGS, this.data.settings);
     if(!this.data.products) this.data.products = [];
     this.productsReady = this.loadProducts();   // në sfond: nuk pritet
   },
