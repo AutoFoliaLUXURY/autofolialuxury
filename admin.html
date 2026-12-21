@@ -446,54 +446,75 @@ const DB = {
     services:j.services, paid:j.paid, note:j.note, total:j.total }; },
 
   async loadAll(){
-    // Each table loads independently. If one table is missing or errors
-    // (e.g. deleted in Supabase), it no longer blocks the whole app —
-    // the calendar and bookings still render.
+    // Each table loads independently and all of them at the same time (in parallel).
+    // If one table is missing or errors, it does not block the others.
+    // Products (8000+) load in the background, so the calendar opens right away.
+    const one = async (name, fn) => { try{ await fn(); }catch(e){ console.warn(name+' load failed', e); } };
+    await Promise.all([
+      // settings (single row id=1) — needed for calendar hours
+      one('settings', async()=>{
+        this.data.settings = this.data.settings || {...DEFAULT_SETTINGS};
+        const st = await sbRest('settings?select=*&id=eq.1');
+        if(st && st.length){ this.data.settings = Object.assign({}, DEFAULT_SETTINGS, st[0].data); }
+        else { this.data.settings = {...DEFAULT_SETTINGS}; try{ await this.saveSettings(); }catch(e){ console.warn('saveSettings failed', e); } }
+      }),
+      // jobs — the important one (calendar)
+      one('jobs', async()=>{
+        const jobs = await sbRest('jobs?select=*&order=when_at.asc');
+        this.data.jobs = (jobs||[]).map(r=>this.jobFromRow(r));
+      }),
+      one('services', async()=>{
+        const svc = await sbRest('services?select=*&order=created_at.asc');
+        this.data.services = (svc||[]).map(r=>({id:r.id,name:r.name,price:Number(r.price),active:r.active}));
+        if(this.data.services.length===0){ try{ await this.seedServices(); }catch(e){ console.warn('seedServices failed', e); } }
+      }),
+      one('orders', async()=>{ this.data.orders = await sbRest('orders?select=*&order=created_at.desc') || []; }),
+      // slajderi i dyqanit (optional — needs the `slides` table, supabase/slides.sql)
+      one('slides', async()=>{
+        try{ this.data.slides = await sbRest('slides?select=*&order=position.asc,id.asc') || []; this.slidesMissing = false; }
+        catch(e){ this.slidesMissing = true; throw e; }
+      }),
+      // daily expenses (optional — needs the `expenses` table in Supabase)
+      one('expenses', async()=>{
+        try{ const ex = await sbRest('expenses?select=*&order=day.desc,created_at.desc');
+          this.data.expenses = (ex||[]).map(r=>this.expFromRow(r)); this.expensesMissing = false; }
+        catch(e){ this.expensesMissing = true; throw e; }
+      }),
+    ]);
+    for(const k of ['jobs','services','orders','slides','expenses']) if(!this.data[k]) this.data[k] = [];
+    if(!this.data.settings) this.data.settings = {...DEFAULT_SETTINGS};
+    if(!this.data.products) this.data.products = [];
+    this.productsReady = this.loadProducts();   // në sfond: nuk pritet
+  },
 
-    // settings first (single row id=1) — needed for calendar hours
+  /* Products: all of them (Supabase returns max 1000 rows per request → pages of 1000, in parallel),
+     without the long description texts (a product's text loads only when it is opened for editing). */
+  productsLoaded:false,
+  async loadProducts(){
+    const sel='products?select=id,name,price,category,image_url,active&order=created_at.desc,id';
+    const page = async from => {
+      const res = await fetch(SB_URL+'/rest/v1/'+sel+'&offset='+from+'&limit=1000',
+        { headers: sbHeaders(from===0 ? {'Prefer':'count=exact'} : {}) });
+      if(!res.ok) throw new Error(res.status+' '+await res.text());
+      return { rows: await res.json(), total: Number((res.headers.get('content-range')||'').split('/')[1]) || 0 };
+    };
     try{
-      const st = await sbRest('settings?select=*&id=eq.1');
-      if(st && st.length){ this.data.settings = Object.assign({}, DEFAULT_SETTINGS, st[0].data); }
-      else { this.data.settings = {...DEFAULT_SETTINGS}; try{ await this.saveSettings(); }catch(e){ console.warn('saveSettings failed', e); } }
-    }catch(e){ console.warn('settings load failed — using defaults', e); this.data.settings = {...DEFAULT_SETTINGS}; }
-
-    // jobs — the important one (calendar)
-    try{
-      const jobs = await sbRest('jobs?select=*&order=when_at.asc');
-      this.data.jobs = (jobs||[]).map(r=>this.jobFromRow(r));
-    }catch(e){ console.warn('jobs load failed', e); this.data.jobs = []; }
-
-    // services
-    try{
-      const svc = await sbRest('services?select=*&order=created_at.asc');
-      this.data.services = (svc||[]).map(r=>({id:r.id,name:r.name,price:Number(r.price),active:r.active}));
-      if(this.data.services.length===0){ try{ await this.seedServices(); }catch(e){ console.warn('seedServices failed', e); } }
-    }catch(e){ console.warn('services load failed', e); this.data.services = []; }
-
-    // products (optional)
-    try{
-      const prods = await sbRest('products?select=*&order=created_at.desc');
-      this.data.products = (prods||[]).map(r=>({id:r.id,name:r.name,description:r.description,price:Number(r.price),category:r.category,image_url:r.image_url,active:r.active}));
-    }catch(e){ console.warn('products load failed', e); this.data.products = []; }
-
-    // orders (optional)
-    try{
-      const ords = await sbRest('orders?select=*&order=created_at.desc');
-      this.data.orders = ords||[];
-    }catch(e){ console.warn('orders load failed', e); this.data.orders = []; }
-
-    // slajderi i dyqanit (optional — needs the `slides` table, supabase/slides.sql)
-    try{
-      this.data.slides = await sbRest('slides?select=*&order=position.asc,id.asc') || [];
-      this.slidesMissing = false;
-    }catch(e){ console.warn('slides load failed', e); this.data.slides = []; this.slidesMissing = true; }
-
-    // daily expenses (optional — needs the `expenses` table in Supabase)
-    try{
-      const ex = await sbRest('expenses?select=*&order=day.desc,created_at.desc');
-      this.data.expenses = (ex||[]).map(r=>this.expFromRow(r));
-      this.expensesMissing = false;
-    }catch(e){ console.warn('expenses load failed', e); this.data.expenses = []; this.expensesMissing = true; }
+      const first = await page(0);
+      const rest = [];
+      for(let f=1000; f<first.total; f+=1000) rest.push(page(f));
+      const all = first.rows.concat(...(await Promise.all(rest)).map(r=>r.rows));
+      this.data.products = all.map(r=>({id:r.id,name:r.name,price:Number(r.price),category:r.category,image_url:r.image_url,active:r.active}));
+      this.productsLoaded = true;
+    }catch(e){ console.warn('products load failed', e); toast('Продуктите не се вчитаа'); }
+    if(view==='products') renderProducts();
+    else if(view==='slides' && $('#s_catlist')) $('#s_catlist').innerHTML=[...new Set(this.data.products.map(p=>p.category).filter(Boolean))].sort().map(c=>`<option value="${escA(c)}">`).join('');
+  },
+  // teksti i gjatë i një produkti (vetëm kur hapet për ndryshim)
+  async loadDescription(id){
+    const r = await sbRest('products?select=description&id=eq.'+encodeURIComponent(id));
+    const d = (r && r[0] && r[0].description) || '';
+    const p = this.data.products.find(x=>x.id===id); if(p) p.description = d;
+    return d;
   },
 
   // ---- expenses ----
@@ -1298,23 +1319,48 @@ function renderProducts(){
   <div class="card">
     <button class="btn" onclick="openProd()">+ Нов продукт</button>
   </div>
-  <div class="chips">`;
-  cats.forEach(c=>{ html+=`<button class="${prodCatFilter===c?'active':''}" onclick="setProdCat('${c.replace(/'/g,"\\'")}')">${c}</button>`; });
+  <div class="card" style="display:flex;gap:10px;flex-wrap:wrap">
+    <input type="search" id="prodQ" placeholder="Пребарај по име, категорија или цена…" style="flex:2 1 240px">
+    <select id="prodCat" style="flex:1 1 180px">${cats.sort((a,b)=>a==='Сите'?-1:b==='Сите'?1:a.localeCompare(b)).map(c=>`<option${prodCatFilter===c?' selected':''}>${escA(c)}</option>`).join('')}</select>`;
   html+=`</div>`;
-  const list = prodCatFilter==='Сите' ? DB.data.products : DB.data.products.filter(p=>p.category===prodCatFilter);
-  if(list.length===0) html+=`<div class="empty">Нема продукти. Додади го првиот погоре.</div>`;
-  list.forEach(p=>{
+  html+=`<div id="prodList"></div>`;
+  $('#app').innerHTML=html;
+  const q=$('#prodQ'); q.value=prodQuery;
+  q.oninput=()=>{ clearTimeout(q._t); q._t=setTimeout(()=>{ prodQuery=q.value; prodShown=PROD_PAGE; renderProdList(); },200); };
+  $('#prodCat').onchange=e=>{ prodCatFilter=e.target.value; prodShown=PROD_PAGE; renderProdList(); };
+  renderProdList();
+}
+/* Lista shfaqet nga 50 (jo 8000 njëherësh), me foto të vogla që ngarkohen vetëm kur afrohen në ekran */
+const PROD_PAGE=50;
+let prodQuery='', prodShown=PROD_PAGE;
+// kërkimi njeh njësoj latinishten dhe cirilicën ("ambient" = "амбиент")
+const PROD_LAT={а:'a',б:'b',в:'v',г:'g',д:'d',ѓ:'gj',е:'e',ж:'zh',з:'z',ѕ:'dz',и:'i',ј:'j',к:'k',л:'l',љ:'lj',м:'m',н:'n',њ:'nj',о:'o',п:'p',р:'r',с:'s',т:'t',ќ:'kj',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',џ:'dj',ш:'sh',й:'j',ё:'e',ы:'y',э:'e',ю:'ju',я:'ja'};
+const prodNorm=s=>String(s||'').toLowerCase().replace(/[а-яёѓѕјљњќџ]/g,c=>PROD_LAT[c]??c).replace(/ç/g,'ch').replace(/ë/g,'e').replace(/\s+/g,' ').trim();
+// foto e vogël 150px e autoking (në vend të origjinalit deri 1280px)
+const prodThumb=u=>{ const m=/^(https:\/\/autoking\.com\.mk\/wp-content\/uploads\/.+?)(-\d+x\d+)?(\.(?:jpe?g|png|webp))$/i.exec(u||''); return m ? m[1]+'-150x150'+m[3] : u; };
+function prodFiltered(){
+  const words=prodNorm(prodQuery).split(' ').filter(Boolean);
+  return DB.data.products.filter(p=> (prodCatFilter==='Сите' || p.category===prodCatFilter) &&
+    words.every(w=> prodNorm(p.name+' '+(p.category||'')+' '+p.price).includes(w)));
+}
+function renderProdList(){
+  const box=$('#prodList'); if(!box) return;
+  const list=prodFiltered();
+  let html=`<p class="muted" style="margin:0 0 10px">${DB.productsLoaded ? list.length.toLocaleString('mk-MK')+' продукти' : 'Се вчитуваат продуктите…'}</p>`;
+  if(list.length===0 && DB.productsLoaded) html+=`<div class="empty">Нема продукти.</div>`;
+  list.slice(0,prodShown).forEach(p=>{
     html+=`<div class="catrow">
-      ${p.image_url ? `<img src="${p.image_url}" style="width:52px;height:52px;border-radius:10px;object-fit:cover">` : `<div style="width:52px;height:52px;border-radius:10px;background:#f3f4f6"></div>`}
-      <div class="info"><b>${p.name}</b><small>${p.category||''} · ${money(p.price)} · ${p.active?'<span class="pill green">Активно</span>':'<span class="pill gray">Неактивно</span>'}</small></div>
+      ${p.image_url ? `<img src="${escA(prodThumb(p.image_url))}" data-full="${escA(p.image_url)}" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" loading="lazy" decoding="async" width="52" height="52" alt="" style="width:52px;height:52px;border-radius:10px;object-fit:cover">` : `<div style="width:52px;height:52px;border-radius:10px;background:#f3f4f6"></div>`}
+      <div class="info"><b>${escA(p.name)}</b><small>${escA(p.category||'')} · ${money(p.price)} · ${p.active?'<span class="pill green">Активно</span>':'<span class="pill gray">Неактивно</span>'}</small></div>
       <button class="btn ghost sm" onclick="openProd('${p.id}')">Измени</button>
       <button class="btn ghost sm" onclick="toggleProdActive('${p.id}')">${p.active?'Исклучи':'Вклучи'}</button>
       <button class="btn red sm" onclick="removeProd('${p.id}')">Отстрани</button>
     </div>`;
   });
-  $('#app').innerHTML=html;
+  if(list.length>prodShown) html+=`<button class="btn ghost" style="width:100%;margin-top:6px" onclick="prodShown+=PROD_PAGE;renderProdList()">Повеќе (уште ${(list.length-prodShown).toLocaleString('mk-MK')})</button>`;
+  box.innerHTML=html;
 }
-function setProdCat(c){ prodCatFilter=c; renderProducts(); }
+function setProdCat(c){ prodCatFilter=c; prodShown=PROD_PAGE; renderProducts(); }
 
 let editingProdId=null, pendingProdImage=null;
 function openProd(id){
@@ -1324,9 +1370,18 @@ function openProd(id){
     const p=DB.data.products.find(x=>x.id===id);
     $('#prodTitle').textContent='Измени продукт';
     $('#p_name').value=p.name; $('#p_price').value=p.price;
-    $('#p_category').value=p.category||''; $('#p_description').value=p.description||'';
-    if(p.image_url) $('#p_imgpreview').innerHTML=`<img src="${p.image_url}" style="width:70px;height:70px;border-radius:10px;object-fit:cover">`;
+    $('#p_category').value=p.category||'';
+    // teksti merret vetëm tani; deri sa të vijë, fusha është e kyçur që të mos fshihet teksti pa dashje
+    const dsc=$('#p_description');
+    if(p.description!==undefined){ dsc.value=p.description; dsc.disabled=false; }
+    else {
+      dsc.value=''; dsc.placeholder='Се вчитува…'; dsc.disabled=true;
+      DB.loadDescription(id).then(d=>{ if(editingProdId===id){ dsc.value=d; dsc.disabled=false; dsc.placeholder=''; } })
+        .catch(e=>{ console.error(e); if(editingProdId===id) dsc.placeholder='Описот не се вчита'; });
+    }
+    if(p.image_url) $('#p_imgpreview').innerHTML=`<img src="${escA(p.image_url)}" style="width:70px;height:70px;border-radius:10px;object-fit:cover">`;
   } else {
+    $('#p_description').disabled=false; $('#p_description').placeholder='';
     $('#prodTitle').textContent='Нов продукт';
     $('#p_name').value=''; $('#p_price').value=''; $('#p_category').value=''; $('#p_description').value='';
   }
@@ -1349,27 +1404,31 @@ async function saveProd(){
     let image_url = editingProdId ? (DB.data.products.find(x=>x.id===editingProdId)||{}).image_url : null;
     if(pendingProdImage){ image_url = await DB.uploadProductImage(pendingProdImage); }
     if(editingProdId){
-      await DB.updateProduct(editingProdId,{name,price,category,description,image_url});
+      const patch={name,price,category,image_url};
+      if(!$('#p_description').disabled) patch.description=description; // teksti nuk u ngarkua → mos e prek
+      await DB.updateProduct(editingProdId,patch);
     } else {
       await DB.addProduct({name,price,category,description,image_url});
     }
-    closeProd(); renderProducts(); toast('Зачувано');
+    closeProd(); refreshProdView(); toast('Зачувано');
   }catch(e){ toast('Грешка'); console.error(e); }
   $('#p_save').textContent='Зачувај'; busy(false);
 }
 async function toggleProdActive(id){
   const p=DB.data.products.find(x=>x.id===id);
   busy(true);
-  try{ await DB.updateProduct(id,{active:!p.active}); renderProducts(); }
+  try{ await DB.updateProduct(id,{active:!p.active}); refreshProdView(); }
   catch(e){ toast('Грешка'); console.error(e); }
   busy(false);
 }
 async function removeProd(id){ if(!confirm('Да се отстрани продуктот?')) return;
   busy(true);
-  try{ await DB.deleteProduct(id); renderProducts(); toast('Отстрането'); }
+  try{ await DB.deleteProduct(id); refreshProdView(); toast('Отстрането'); }
   catch(e){ toast('Грешка'); console.error(e); }
   busy(false);
 }
+// rifresko vetëm listën (pozicioni i faqes dhe kërkimi mbeten)
+function refreshProdView(){ if($('#prodList')) renderProdList(); else if(view==='products') renderProducts(); }
 
 /* ============ SLAJDERI I DYQANIT ============
    Slajdet e mëdha lart në dyqan (index.html). Ndryshimet shihen në dyqan sapo të rifreskohet faqja. */

@@ -839,15 +839,15 @@
   .rscene.drag{cursor:grabbing;}
   @keyframes rspin{to{rotate:360deg}}
   .ritem{position:absolute;left:50%;top:50%;width:clamp(150px,30vw,300px);aspect-ratio:1;margin:calc(clamp(150px,30vw,300px)/-2) 0 0 calc(clamp(150px,30vw,300px)/-2);
-    display:grid;place-items:center;mix-blend-mode:multiply;will-change:transform,opacity;cursor:pointer;contain:layout style;}
+    display:grid;place-items:center;will-change:transform,opacity;cursor:pointer;contain:layout style;}
   .ritem.back{pointer-events:none;}
   .ritem::after{content:"";position:absolute;left:12%;right:12%;bottom:2%;height:9%;border-radius:50%;z-index:-1;
     background:radial-gradient(closest-side,rgba(0,0,0,.32),rgba(0,0,0,0));transition:opacity .4s;opacity:.45;}
   .ritem.front::after{opacity:1;}
   .ritem:not(.ok)::after{opacity:0;}
   .ritem img{max-width:100%;max-height:92%;align-self:end;object-fit:contain;pointer-events:none;}
-  /* pasqyrimi i fotove vetëm në kompjuter: në telefon vizatohet çdo kornizë dhe e rëndon iPhone-in */
-  @media (hover:hover){ .ritem:not(.back) img{-webkit-box-reflect:below 2px linear-gradient(transparent 62%,rgba(0,0,0,.22));} }
+  /* pa mix-blend-mode dhe pa pasqyrim (-webkit-box-reflect): të dyja rivizatoheshin në çdo kornizë dhe e bënin rrotën të ngecë;
+     sfondi është i bardhë, ndaj fotot me sfond të bardhë duken njësoj */
   .rinfo{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:-6px;text-align:center;}
   .rname{font-weight:800;font-size:clamp(14px,2vw,18px);max-width:min(90vw,560px);min-height:1.3em;color:#111316;}
   .rprice{display:inline-flex;align-items:baseline;gap:6px;background:#111316;color:#fff;border-radius:999px;padding:10px 22px;
@@ -863,6 +863,7 @@
   .wstage{display:none !important;}
   @media (max-width:600px){.rtitle{font-size:7.4vw;padding:0 14px;}.ritem{width:66vw;margin:-33vw 0 0 -33vw;}.rscene{height:clamp(320px,46svh,440px);}}
   body.search-mode .rhero{display:none;}
+  .slider[hidden]{display:none !important;}
 </style>
 
 </head>
@@ -936,7 +937,7 @@
   </div>
 </header>
 
-<section class="rhero" aria-label="Auto Luxury">
+<section class="rhero" id="top" aria-label="Auto Luxury">
   <div class="rtw"><h2 class="rtitle">Авто опрема<span class="g">што се вртат околу тебе</span></h2></div>
   <div class="rscene" id="rscene"></div>
   <div class="rinfo">
@@ -954,7 +955,8 @@
 <div class="hero-area">
   <div class="wrap">
     <h1 class="sr-only">Авто опрема, ЛЕД светла и додатоци во Сарај, Скопје</h1>
-    <section class="slider" id="top" aria-roledescription="carousel" aria-label="Издвоено">
+    <!-- slajderi i vjetër: i fshehur (rrota lart e zëvendëson; dy animacione njëherësh e rëndonin faqen) -->
+    <section class="slider" id="oldSlider" hidden aria-roledescription="carousel" aria-label="Издвоено">
       <div id="slides"></div>
       <button class="slider-btn prev" id="prevSlide" aria-label="Претходен слајд">&#8249;</button>
       <button class="slider-btn next" id="nextSlide" aria-label="Следен слајд">&#8250;</button>
@@ -2010,7 +2012,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 renderCart();
 buildBrands();
-loadSlideConfig().then(buildSlider);
+// slajderi i vjetër nuk ndërtohet më (është i fshehur) → pa banera 1920px dhe pa animacion të dytë
 loadProducts();
 </script>
 <script>
