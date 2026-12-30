@@ -3,6 +3,8 @@
   <url><loc>https://autoluxury.mk/</loc></url>
   <url><loc>https://autoluxury.mk/c/index.html</loc></url>
   <url><loc>https://autoluxury.mk/c/volani.html</loc></url>
+  <url><loc>https://autoluxury.mk/c/akumulatori-baterii.html</loc></url>
+  <url><loc>https://autoluxury.mk/c/areon.html</loc></url>
   <url><loc>https://autoluxury.mk/c/led.html</loc></url>
   <url><loc>https://autoluxury.mk/c/radio-i-oprema.html</loc></url>
   <url><loc>https://autoluxury.mk/c/predna-maska.html</loc></url>
@@ -20,8 +22,6 @@
   <url><loc>https://autoluxury.mk/c/photon-sijalici.html</loc></url>
   <url><loc>https://autoluxury.mk/c/avtokozmetika.html</loc></url>
   <url><loc>https://autoluxury.mk/c/spojler.html</loc></url>
-  <url><loc>https://autoluxury.mk/c/akumulatori-baterii.html</loc></url>
-  <url><loc>https://autoluxury.mk/c/areon.html</loc></url>
   <url><loc>https://autoluxury.mk/c/motip.html</loc></url>
   <url><loc>https://autoluxury.mk/c/navlaki-za-sedishti.html</loc></url>
   <url><loc>https://autoluxury.mk/c/difuzeri.html</loc></url>
@@ -63,6 +63,15 @@
   <url><loc>https://autoluxury.mk/c/brio.html</loc></url>
   <url><loc>https://autoluxury.mk/p/volan-bmw-f-series-m-black-flat-5d2c852639.html</loc></url>
   <url><loc>https://autoluxury.mk/p/volan-bmw-f-10-m-black-leather-9b214880c6.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/akumulator-rombat-green-agm-12v-28-ah-lev-plus-l-agm28g-645308.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/akumulator-rombat-green-agm-12v-28-ah-desen-plus-d-agm28-645306.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/parfem-areon-spray-new-car-35-ml-apc11-645281.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/osvezhuvach-mon-areon-patchouli-lavender-vanilla-ma34-645279.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/osvezhuvach-areon-smile-new-car-asd21-645277.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/osvezhuvach-areon-gel-can-anti-tobacco-80-g-gck13-645275.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/osvezhuvach-areon-garden-saffron-mg06-645273.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/osvezhuvach-areon-garden-rose-valley-mg09-645271.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/difuzer-areon-home-patchouli-lavender-vanilla-150-ml-hrs5-645269.html</loc></url>
   <url><loc>https://autoluxury.mk/p/led-proektor-so-logo-za-vrata-audi-s-line-645125.html</loc></url>
   <url><loc>https://autoluxury.mk/p/lcd-digitalna-instrument-tabla-vw-t-roc-2018-2022-644982.html</loc></url>
   <url><loc>https://autoluxury.mk/p/lcd-digitalna-instrument-tabla-vw-golf-5-644980.html</loc></url>
@@ -931,23 +940,23 @@
   <url><loc>https://autoluxury.mk/p/dekorativni-kapaci-za-zvuchnici-golf-mk8-black-624301.html</loc></url>
   <url><loc>https://autoluxury.mk/p/dekorativna-ramka-za-drzhach-na-chashi-za-mercedes-w213-624300.html</loc></url>
   <url><loc>https://autoluxury.mk/p/dekorativna-ramka-za-drzhach-na-chashi-za-mercedes-w205-624298.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-bmw-5-f10-10-17-624293.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-bmw-5-f10-10-17-624293.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-b-classe-11-19-624291.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-bmw-5-f10-10-17-624289.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-b-classe-11-19-624287.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-leon-09-12-624284.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-leon-05-12-624282.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-big-a3-10-12-a4-09-15-a5-12-16-624277.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-arona-2017-ibiza-17-21-leon-13-20-624275.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-altea-09-15-ibiza-06-08-toledo-99-08-624273.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-leon-09-12-624270.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-leon-05-12-624268.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-leon-09-12-624284.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-leon-05-12-624282.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-big-a3-10-12-a4-09-15-a5-12-16-624277.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-arona-2017-ibiza-17-21-leon-13-20-624275.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-altea-09-15-ibiza-06-08-toledo-99-08-624273.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-leon-09-12-624270.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-leon-05-12-624268.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-big-a3-10-12-a4-09-15-a5-12-16-624263.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-arona-2017-ibiza-17-21-leon-13-20-624261.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-altea-09-15-ibiza-06-08-toledo-99-08-624259.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-arona-2017-ibiza-17-21-leon-13-20-624261.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-altea-09-15-ibiza-06-08-toledo-99-08-624259.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-golf-vii-12-17-624248.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-a6-18-a7-18-a8-2018-2020-624236.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-a6-18-a7-18-a8-2018-2020-624231.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-a6-18-a7-18-a8-2018-2020-624236.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-a6-18-a7-18-a8-2018-2020-624231.html</loc></url>
   <url><loc>https://autoluxury.mk/p/akumulator-za-motor-intact-gel-12v-6ah-ctx7a-s-624216.html</loc></url>
   <url><loc>https://autoluxury.mk/p/akumulator-za-motor-exide-eb14l-a2-624214.html</loc></url>
   <url><loc>https://autoluxury.mk/p/akumulator-za-motor-agm-82001-ctx20-bs-624212.html</loc></url>
@@ -1785,7 +1794,7 @@
   <url><loc>https://autoluxury.mk/p/motorcycle-cover-premium-carbon-l-cd-1-621987.html</loc></url>
   <url><loc>https://autoluxury.mk/p/motorcycle-cover-premium-carbon-621985.html</loc></url>
   <url><loc>https://autoluxury.mk/p/cerada-za-motor-premium-xl-w02466-xl-621984.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/motorcycle-cover-l-130x230cm-621982.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/cerada-za-motor-l-130h230cm-621982.html</loc></url>
   <url><loc>https://autoluxury.mk/p/cerada-za-kola-premium-xxl-k-124-621980.html</loc></url>
   <url><loc>https://autoluxury.mk/p/cerada-za-kola-premium-m-621978.html</loc></url>
   <url><loc>https://autoluxury.mk/p/cerada-za-kola-premium-l-k-122-621976.html</loc></url>
@@ -1797,7 +1806,7 @@
   <url><loc>https://autoluxury.mk/p/cover-for-bicycle-621964.html</loc></url>
   <url><loc>https://autoluxury.mk/p/central-for-doors-4-pumps-621962.html</loc></url>
   <url><loc>https://autoluxury.mk/p/cevchesti-kluchevi-set-1-8-621960.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/tubular-keys-set-1-5-621958.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/cevchesti-kluchevi-set-1-5-621958.html</loc></url>
   <url><loc>https://autoluxury.mk/p/chrome-spray-effect-400ml-motip-621956.html</loc></url>
   <url><loc>https://autoluxury.mk/p/hromirani-pedali-golf-7-8-mt-wc-20-12-19-621954.html</loc></url>
   <url><loc>https://autoluxury.mk/p/hromirani-pedali-golf-7-8-at-wc-20-12-18-621952.html</loc></url>
@@ -2041,8 +2050,8 @@
   <url><loc>https://autoluxury.mk/p/turtle-wax-pure-shine-mistingdetailer-621523.html</loc></url>
   <url><loc>https://autoluxury.mk/p/turtle-wax-metallic-car-wax-ptfe-621521.html</loc></url>
   <url><loc>https://autoluxury.mk/p/turtle-wax-max-power-shampoo-with-3-levels-on-cleaning-4l-fg53284-621519.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/turtle-wax-leather-mist-fg53704-621517.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/turtle-wax-leather-clener-conditioner-fg51793-621515.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/turtle-leather-mist-fg53704-621517.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/turtle-leather-clener-conditioner-fg51793-621515.html</loc></url>
   <url><loc>https://autoluxury.mk/p/turtle-interior-1-fg51791-621513.html</loc></url>
   <url><loc>https://autoluxury.mk/p/turtle-wax-headlight-cleaner-fg53146-621511.html</loc></url>
   <url><loc>https://autoluxury.mk/p/turtle-wax-hard-shell-finish-wax-fg50187-621509.html</loc></url>
@@ -2071,7 +2080,7 @@
   <url><loc>https://autoluxury.mk/p/third-tail-light-for-mercedes-w203-cml-stoplamp-001-621464.html</loc></url>
   <url><loc>https://autoluxury.mk/p/headlight-control-module-bulb-adapter-5dd-008-319-50-621462.html</loc></url>
   <url><loc>https://autoluxury.mk/p/headlight-control-module-bulb-adapter-5dd-008-319-10-621460.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/headlight-control-module-bulb-adapter-1307329076-621458.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/trafo-fasonka-1307329076-621458.html</loc></url>
   <url><loc>https://autoluxury.mk/p/led-control-module-a2539068200-right-621456.html</loc></url>
   <url><loc>https://autoluxury.mk/p/led-control-module-a2539068100-left-621454.html</loc></url>
   <url><loc>https://autoluxury.mk/p/led-control-module-a2539066600-right-621452.html</loc></url>
@@ -2250,7 +2259,7 @@
   <url><loc>https://autoluxury.mk/p/technost-za-staklo-5l-621121.html</loc></url>
   <url><loc>https://autoluxury.mk/p/liquid-ultra-wax-cloth-500-ml-autoland-621120.html</loc></url>
   <url><loc>https://autoluxury.mk/p/liquid-wax-750ml-autoland-621118.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/tester-for-paint-on-car-621117.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/tester-za-boja-na-kola-621117.html</loc></url>
   <url><loc>https://autoluxury.mk/p/tester-za-antifriz-wc-17431-621115.html</loc></url>
   <url><loc>https://autoluxury.mk/p/tester-for-battery-125-amp-621113.html</loc></url>
   <url><loc>https://autoluxury.mk/p/tester-for-battery-621111.html</loc></url>
@@ -2801,110 +2810,110 @@
   <url><loc>https://autoluxury.mk/p/start-spray-400-ml-motip-620174.html</loc></url>
   <url><loc>https://autoluxury.mk/p/start-kabli-za-akumulator-3m-12-24v-a-180-620172.html</loc></url>
   <url><loc>https://autoluxury.mk/p/start-cables-3-6m-xh-21-12-5-620170.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-zafira-b-05-08-620168.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-zafira-b-05-08-620168.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-r-zafira-a-99-05-620167.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-bmw-x5-07-13-x6-08-14-620166.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-x3-14-x4-13-x5-13-x6-14-620165.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-vectra-b-95-02-620164.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-touran-2015-touran-sportvan-2014-620163.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-touran-03-09-620162.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-signum-03-vectra-c-02-09-620161.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-sharan-95-98-620160.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-s5-16-s6-17-s7-15-620159.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-bmw-e60-s5-03-09-s6-04-10-620158.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-bmw-e90-s1-10-13-s3-08-12-620157.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-bmw-e90-s1-03-10-s3-04-08-z4-02-08-620156.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-q5-16-q7-15-620155.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-q5-08-16-q7-09-14-620154.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-polo-09-14-up-2017-620153.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-polo-05-09-620152.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-polo-02-05-620151.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-jetta-iii-05-10-passat-03-10-sharan-04-10-golf-v-03-09-620150.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-bmw-x5-07-13-x6-08-14-620166.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-x3-14-x4-13-x5-13-x6-14-620165.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-vectra-b-95-02-620164.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-touran-2015-touran-sportvan-2014-620163.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-touran-03-09-620162.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-signum-03-vectra-c-02-09-620161.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-sharan-95-98-620160.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-s5-16-s6-17-s7-15-620159.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-bmw-e60-s5-03-09-s6-04-10-620158.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-bmw-e90-s1-10-13-s3-08-12-620157.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-bmw-e90-s1-03-10-s3-04-08-z4-02-08-620156.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-q5-16-q7-15-620155.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-q5-08-16-q7-09-14-620154.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-polo-09-14-up-2017-620153.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-polo-05-09-620152.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-polo-02-05-620151.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-jetta-iii-05-10-passat-03-10-sharan-04-10-golf-620150.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-golf-vii-12-17-620149.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-golf-vi-08-12-touran-10-14-620148.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-g-classe-12-glk-12-m-classe-11-r-classe-10-620147.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-focus-08-14-mondeo-07-15-620146.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-e-classe-06-09-620145.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-crafter-2010-2018-wide-angle-620144.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-g-classe-12-glk-12-m-classe-11-r-classe-10-620147.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-focus-08-14-mondeo-07-15-620146.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-e-classe-06-09-620145.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-crafter-2010-2018-wide-angle-620144.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-r-corsa-d-06-14-corsa-e-2014-620143.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-corsa-c-00-06-tigra-2004-620142.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-c-max-03-10-fiesta-05-08-focus-04-07-mondeo-03-07-f-620141.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-c-classe-93-00-e-classe-95-99-s-classe-91-98-620140.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-c-classe-2014-s-classe-2013-glc-250-620139.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-c-classe-07-11-620138.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-c-classe-00-07-e-classe-99-08-s-classe-98-02-620137.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-caddy-04-10-transporter-t5-03-09-lhd-620136.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-corsa-c-00-06-tigra-2004-620142.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-c-max-03-10-fiesta-05-08-focus-04-07-mondeo-03-07-fusion-2009-620141.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-c-classe-93-00-e-classe-95-99-s-classe-91-98-620140.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-c-classe-2014-s-classe-2013-glc-250-620139.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-c-classe-07-11-620138.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-c-classe-00-07-e-classe-99-08-s-classe-98-02-620137.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-caddy-04-10-transporter-t5-03-09-lhd-620136.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-bora-98-05-golf-iv-97-05-passat-96-03-620135.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-b-max-2012-fiesta-08-17-620134.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-astra-h-gtc-04-08-620133.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-astra-g-98-04-620132.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-arteon-2017-passat-2014-passat-alltrack-2015-620131.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-adam-12-astra-j-09-sport-tourer-11-620130.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-a-classe-09-12-b-classe-09-12-620129.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-a-class-04-09-b-class-04-09-620128.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-a7-10-17-620127.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-a6-11-15-620126.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-audi-a4-15-a5-17-620125.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-audi-a3-12-620124.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-b-max-2012-fiesta-08-17-620134.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-astra-h-gtc-04-08-620133.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-astra-g-98-04-620132.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-arteon-2017-passat-2014-passat-alltrack-2015-620131.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-adam-12-astra-j-09-sport-tourer-11-620130.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-a-classe-09-12-b-classe-09-12-620129.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-a-class-04-09-b-class-04-09-620128.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-a7-10-17-620127.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-a6-11-15-620126.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-audi-a4-15-a5-17-620125.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-audi-a3-12-620124.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-small-a3-10-12-a4-09-15-a5-12-16-620123.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-audi-a3-03-08-a4-01-07-a6-05-08-620122.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-audi-a3-03-08-a4-01-07-a6-05-08-620122.html</loc></url>
   <url><loc>https://autoluxury.mk/p/right-mirror-glass-a3-00-03-a6-97-05-620120.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-307-00-10-620119.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-208-2012-308-ii-308-sw-2013-2008-2013-620118.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-207-sw-06-13-207-cc-07-11-308-07-13-620117.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/right-mirror-glass-206-cc-00-08-206-98-07-206-09-206-sw-02-08-1007-05-620116.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-zafira-b-05-08-620115.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-zafira-a-99-05-620114.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-bmw-x5-07-13-x6-08-14-620113.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-x3-14-x4-13-x5-13-x6-14-620112.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-vectra-b-95-02-620111.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-307-00-10-620119.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-208-2012-308-ii-308-sw-2013-2008-2013-620118.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-207-sw-06-13-207-cc-07-11-308-07-13-620117.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-r-206-cc-00-08-206-98-07-206-09-206-sw-02-08-1007-05-09-620116.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-zafira-b-05-08-620115.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-zafira-a-99-05-620114.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-bmw-x5-07-13-x6-08-14-620113.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-x3-14-x4-13-x5-13-x6-14-620112.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-vectra-b-95-02-620111.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-l-touran-2015-touran-sportvan-2014-620110.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-touran-03-09-620109.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-touran-03-09-620109.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-l-signum-03-vectra-c-02-09-620108.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-l-sharan-95-98-620107.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-s5-16-s6-17-s7-15-620106.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-s5-16-s6-17-s7-15-620106.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-bmw-e60-s5-03-09-s6-04-10-620105.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-bmw-e90-s1-10-13-s3-08-12-620104.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-bmw-e90-s1-03-10-s3-04-08-z4-02-08-620103.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-q5-16-q7-15-620102.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-q5-08-16-q7-09-14-620101.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-polo-09-14-up-2017-620100.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-bmw-e90-s1-10-13-s3-08-12-620104.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-bmw-e90-s1-03-10-s3-04-08-z4-02-08-620103.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-q5-16-q7-15-620102.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-q5-08-16-q7-09-14-620101.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-polo-09-14-up-2017-620100.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-l-polo-05-09-620099.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-polo-02-05-620098.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-polo-02-05-620098.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-jetta-iii-05-10-passat-03-10-sharan-04-10-golf-620097.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-golf-vii-12-17-620096.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-golf-vi-08-12-touran-10-14-620095.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-g-classe-12-glk-12-m-classe-11-r-classe-10-620094.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-focus-08-14-mondeo-07-15-620093.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-e-classe-06-09-620092.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-crafter-2010-2018-wide-angle-620091.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-corsa-d-06-14-corsa-e-2014-620090.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-corsa-c-00-06-tigra-2004-620089.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-c-max-03-10-fiesta-05-08-focus-04-07-mondeo-03-07-fu-620088.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-c-classe-93-00-e-classe-95-99-s-classe-91-98-620087.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-c-classe-2014-s-classe-2013-glc-250-620086.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-c-classe-07-11-620085.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-c-classe-00-07-e-classe-99-08-s-classe-98-02-620084.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-caddy-04-10-transporter-t5-03-09-lhd-620083.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-bora-98-05-golf-iv-97-05-passat-96-03-620082.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-b-max-2012-fiesta-08-17-620080.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-astra-h-gtc-04-08-620079.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-astra-g-98-04-620078.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-arteon-2017-passat-2014-passat-alltrack-2015-620077.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-adam-12-astra-j-09-sport-tourer-11-620076.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-a-classe-09-12-b-classe-09-12-620075.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-a-class-04-09-b-class-04-09-620074.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-a7-10-17-620073.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-a6-11-15-620072.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-l-audi-a4-15-18-a5-17-19-620071.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/mirror-glass-r-audi-a3-12-620070.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-g-classe-12-glk-12-m-classe-11-r-classe-10-620094.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-focus-08-14-mondeo-07-15-620093.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-e-classe-06-09-620092.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-crafter-2010-2018-wide-angle-620091.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-corsa-d-06-14-corsa-e-2014-620090.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-corsa-c-00-06-tigra-2004-620089.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-c-max-03-10-fiesta-05-08-focus-04-07-mondeo-03-07-fusion-2009-620088.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-c-classe-93-00-e-classe-95-99-s-classe-91-98-620087.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-c-classe-2014-s-classe-2013-glc-250-620086.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-c-classe-07-11-620085.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-c-classe-00-07-e-classe-99-08-s-classe-98-02-620084.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-caddy-04-10-transporter-t5-03-09-lhd-620083.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-bora-98-05-golf-iv-97-05-passat-96-03-620082.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-b-max-2012-fiesta-08-17-620080.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-astra-h-gtc-04-08-620079.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-astra-g-98-04-620078.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-arteon-2017-passat-2014-passat-alltrack-2015-620077.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-adam-12-astra-j-09-sport-tourer-11-620076.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-a-classe-09-12-b-classe-09-12-620075.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-a-class-04-09-b-class-04-09-620074.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-a7-10-17-620073.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-a6-11-15-620072.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-audi-a4-15-18-a5-17-19-620071.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-r-audi-a3-12-620070.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-small-a3-10-12-a4-09-15-a5-12-16-620069.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklo-za-retrovizor-l-audi-a3-03-08-a4-01-07-a6-05-08-620068.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-a3-00-03-a6-97-05-620067.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-307-00-10-620066.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-208-2012-308-ii-308-sw-2013-2008-2013-620065.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-207-sw-06-13-207-cc-07-11-308-07-13-620064.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/left-mirror-glass-206-cc-00-08-206-98-07-206-09-206-sw-02-08-1007-05-0-620063.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-a3-00-03-a6-97-05-620067.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-307-00-10-620066.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-208-2012-308-ii-308-sw-2013-2008-2013-620065.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-207-sw-06-13-207-cc-07-11-308-07-13-620064.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/staklo-l-206-cc-00-08-206-98-07-206-09-206-sw-02-08-1007-05-09-620063.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklen-osigurach-agu60a-1-10kom-ctc-308-620062.html</loc></url>
   <url><loc>https://autoluxury.mk/p/glass-fuse-6-32mm-1-10-620060.html</loc></url>
   <url><loc>https://autoluxury.mk/p/staklen-osigurach-5-20mm-1-10-620058.html</loc></url>
@@ -2972,7 +2981,7 @@
   <url><loc>https://autoluxury.mk/p/traffic-cone-silicone-30cm-619939.html</loc></url>
   <url><loc>https://autoluxury.mk/p/sunshade-umbrella-145-79cm-619938.html</loc></url>
   <url><loc>https://autoluxury.mk/p/sunshade-umbrella-125-65cm-619936.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/sunshade-roller-blind-set-619934.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/soncebran-roletna-set-619934.html</loc></url>
   <url><loc>https://autoluxury.mk/p/sunshade-130-60cm-with-design-619932.html</loc></url>
   <url><loc>https://autoluxury.mk/p/sunshade-130-60cm-premium-619930.html</loc></url>
   <url><loc>https://autoluxury.mk/p/sunshade-130-60cm-bubble-619928.html</loc></url>
@@ -2981,7 +2990,7 @@
   <url><loc>https://autoluxury.mk/p/earphones-for-iphone-mb1-619922.html</loc></url>
   <url><loc>https://autoluxury.mk/p/slavina-za-kompresor-shtipka-619920.html</loc></url>
   <url><loc>https://autoluxury.mk/p/utility-knife-with-spare-blades-autok-74-619918.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/utility-knife-premium-a-300-autok-73-619916.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/skalper-premium-a-300-autok-73-619916.html</loc></url>
   <url><loc>https://autoluxury.mk/p/skalper-za-otstranuvanje-lepenki-619914.html</loc></url>
   <url><loc>https://autoluxury.mk/p/sirena-profesionalna-multi-extra-619912.html</loc></url>
   <url><loc>https://autoluxury.mk/p/sirena-profesionalna-multi-619910.html</loc></url>
@@ -3062,11 +3071,11 @@
   <url><loc>https://autoluxury.mk/p/sijalica-h16-psx24w-amber-619781.html</loc></url>
   <url><loc>https://autoluxury.mk/p/sijalica-h16-psx24w-619779.html</loc></url>
   <url><loc>https://autoluxury.mk/p/safety-bolt-for-vw-619777.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/safety-bolt-1-4-12x1-5-619776.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/sigurnosten-shtraf-1-4-12h1-5-619776.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-brushes-for-on-machine-xl-w15588-1-619774.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-chetki-za-na-mashina-3kom-wc-15588-9-619772.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-brushes-for-on-machine-w15588-619770.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/set-brushes-detailing-black-1-5-619768.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/set-chetki-detaling-crni-1-5-619768.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-chetki-detaling-zholti-1-5-619766.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-chetki-detaling-1-3-premium-619764.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-brushes-detailing-1-3-619762.html</loc></url>
@@ -3083,12 +3092,12 @@
   <url><loc>https://autoluxury.mk/p/set-sungjeri-za-polir-13kom-70mm-619741.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-sponges-for-polishing-11pcs-100mm-hk-23-04-619739.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-sungjeri-za-polir-11kom-619737.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/set-clamps-clip-metal-100pcs-619735.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/set-stegi-shtipka-metalna-100kom-619735.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-stegi-univerzalni-so-plastichen-shtraf-26-pcs-619733.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-stegi-univerzalni-619732.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-clamps-set-300pcs-619731.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/set-clamps-for-hose-80pcs-w15318-1-619729.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/set-clamps-for-hose-70pcs-w15318-619727.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/set-stegi-za-creevo-80kom-w15318-1-619729.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/set-stegi-za-creevo-70kom-w15318-619727.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-stegi-assortiment-619725.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-skalperi-so-rezervni-nozhinja-autok-65-619724.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-springs-200pcs-619722.html</loc></url>
@@ -3101,7 +3110,7 @@
   <url><loc>https://autoluxury.mk/p/set-connectors-708pcs-619708.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-for-repair-on-headlights-50g-presto-619706.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-za-lepenje-guma-tubeles-premium-a307-619704.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/tubeless-tyre-repair-kit-rchang-619702.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/set-za-lepenje-guma-tubeles-rchang-619702.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-za-lepenje-guma-tubeles-619700.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-za-lepenje-guma-tubeles-619698.html</loc></url>
   <url><loc>https://autoluxury.mk/p/set-clips-insulator-678pcs-619696.html</loc></url>
@@ -6950,7 +6959,7 @@
   <url><loc>https://autoluxury.mk/p/antena-shark-siva-612863.html</loc></url>
   <url><loc>https://autoluxury.mk/p/antena-shark-sina-612862.html</loc></url>
   <url><loc>https://autoluxury.mk/p/antena-shark-karbon-612861.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/universal-antenna-23-cm-w04615-2-2-612860.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/univerzalna-antena-23-cm-w04615-2-2-612860.html</loc></url>
   <url><loc>https://autoluxury.mk/p/spiralna-antena-612858.html</loc></url>
   <url><loc>https://autoluxury.mk/p/antena-so-podloga-612856.html</loc></url>
   <url><loc>https://autoluxury.mk/p/silikonska-antena-612855.html</loc></url>
@@ -7874,7 +7883,7 @@
   <url><loc>https://autoluxury.mk/p/komplet-sijalici-hng-plazma-h11-611434.html</loc></url>
   <url><loc>https://autoluxury.mk/p/komplet-sijalici-hng-plazma-9006-611433.html</loc></url>
   <url><loc>https://autoluxury.mk/p/komplet-sijalici-hng-plazma-9005-611432.html</loc></url>
-  <url><loc>https://autoluxury.mk/p/bulb-hng-t-5-12v-1-2w-611430.html</loc></url>
+  <url><loc>https://autoluxury.mk/p/sijalica-hng-t-5-12v-1-2w-611430.html</loc></url>
   <url><loc>https://autoluxury.mk/p/bulb-hng-t-4-ba9s-4w-611429.html</loc></url>
   <url><loc>https://autoluxury.mk/p/bulb-hng-t-20-21-5w-611428.html</loc></url>
   <url><loc>https://autoluxury.mk/p/bulb-hng-t-20-21w-611426.html</loc></url>
